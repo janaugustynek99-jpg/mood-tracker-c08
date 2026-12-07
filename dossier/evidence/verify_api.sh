@@ -9,7 +9,6 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST $B/moods -H "$H" -H 'Content-Ty
 curl -s -X POST $B/moods -H "$H" -H 'Content-Type: application/json' -d '{"score":5}'; echo
 echo "== score 11"; curl -s -w " %{http_code}\n" -X POST $B/moods -H "$H" -H 'Content-Type: application/json' -d '{"score":11}' | cut -c1-120
 echo "== score 0"; curl -s -o /dev/null -w "%{http_code}\n" -X POST $B/moods -H "$H" -H 'Content-Type: application/json' -d '{"score":0}'
-echo "== other user's entry id 1 as p01 (p01 owns?)"; 
 echo "== wait 65s for expiry"; sleep 65
 curl -s -w " %{http_code}\n" $B/moods -H "$H" | cut -c1-100
 echo "== refresh via query param"; curl -s -o /dev/null -w "%{http_code}\n" -X POST "$B/auth/refresh?refresh_token=$REF"

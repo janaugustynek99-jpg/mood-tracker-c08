@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dossier, 'feature/**']
+  pull_request:
+
+jobs:
+  flutter:
+    name: Flutter (analyze, architecture rules, tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mood_tracker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.7'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Architecture rule R1 (screens do not import api_client / database_helper)
+        run: |
+          if grep -rn "api_client\|database_helper" lib/screens; then
+            echo "R1 violated"; exit 1
+          fi
+      - name: Unit and widget tests (golden tests run in the macOS job)
+        run: flutter test $(find test -name '*_test.dart' ! -path '*golden*' | sort)
+
+  flutter-golden:
+    name: Flutter golden tests (macOS, the platform the reference images come from)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: mood_tracker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.7'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test test/widgets/mood_card_golden_test.dart
+
+  api:
+    name: API smoke test (synthetic data)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mood-tracker-api
+    env:
+      DATABASE_URL: sqlite:///./ci.db
+      ACCESS_TOKEN_EXPIRE_MINUTES: '1'
+      SECRET_KEY: ci-only-not-a-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python scripts/seed_synthetic_data.py --reset
+      - name: Start API and run evidence script
+        run: |
+          uvicorn app.main:app --port 8000 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:8000/ && break; sleep 1; done
+          bash ../dossier/evidence/verify_api.sh | tee ../api_ci_output.txt
+          grep -q "401" ../api_ci_output.txt
