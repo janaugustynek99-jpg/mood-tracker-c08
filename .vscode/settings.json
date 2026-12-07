@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/mood-tracker-api/venv/bin/python",
+  "python.analysis.extraPaths": [
+    "mood-tracker-api"
+  ],
+  "gradle.autoDetect": "off",
+  "java.gradle.buildServer.enabled": "off",
+  "java.import.gradle.enabled": false
+}

@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "API: prepare environment",
+      "detail": "Create venv, install pinned dependencies, seed demo data (skips steps already done)",
+      "type": "process",
+      "command": "python3",
+      "args": ["scripts/bootstrap.py"],
+      "options": { "cwd": "${workspaceFolder}/mood-tracker-api" },
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy", "Bypass",
+          "-Command",
+          "if (Get-Command py -ErrorAction SilentlyContinue) { py -3 scripts\\bootstrap.py } else { python scripts\\bootstrap.py }; exit $LASTEXITCODE"
+        ],
+        "options": { "cwd": "${workspaceFolder}\\mood-tracker-api" }
+      },
+      "presentation": { "reveal": "silent", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "API: reset synthetic data",
+      "detail": "Delete ALL users and entries, then seed again",
+      "type": "process",
+      "command": "${workspaceFolder}/mood-tracker-api/venv/bin/python",
+      "args": ["scripts/seed_synthetic_data.py", "--reset"],
+      "options": { "cwd": "${workspaceFolder}/mood-tracker-api" },
+      "windows": {
+        "command": "${workspaceFolder}\\mood-tracker-api\\venv\\Scripts\\python.exe",
+        "args": ["scripts\\seed_synthetic_data.py", "--reset"],
+        "options": { "cwd": "${workspaceFolder}\\mood-tracker-api" }
+      },
+      "dependsOn": "API: prepare environment",
+      "problemMatcher": []
+    }
+  ]
+}

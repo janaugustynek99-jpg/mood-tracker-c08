@@ -1,0 +1,84 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+      "cwd": "${workspaceFolder}/mood-tracker-api",
+      "python": "${workspaceFolder}/mood-tracker-api/venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}\\mood-tracker-api\\venv\\Scripts\\python.exe"
+      },
+      "justMyCode": true,
+      "preLaunchTask": "API: prepare environment"
+    },
+    {
+      "name": "API (LAN, physical phone)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--host", "0.0.0.0", "--port", "8000"],
+      "cwd": "${workspaceFolder}/mood-tracker-api",
+      "python": "${workspaceFolder}/mood-tracker-api/venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}\\mood-tracker-api\\venv\\Scripts\\python.exe"
+      },
+      "justMyCode": true,
+      "preLaunchTask": "API: prepare environment"
+    },
+    {
+      "name": "App: Android emulator",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/mood_tracker",
+      "program": "${workspaceFolder}/mood_tracker/lib/main.dart",
+      "toolArgs": ["--dart-define=API_BASE_URL=http://10.0.2.2:8000"]
+    },
+    {
+      "name": "App: iOS simulator / macOS",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/mood_tracker",
+      "program": "${workspaceFolder}/mood_tracker/lib/main.dart",
+      "toolArgs": ["--dart-define=API_BASE_URL=http://127.0.0.1:8000"]
+    },
+    {
+      "name": "App: physical phone",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/mood_tracker",
+      "program": "${workspaceFolder}/mood_tracker/lib/main.dart",
+      "toolArgs": ["--dart-define=API_BASE_URL=http://${input:computerIp}:8000"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "API + App: Android emulator",
+      "configurations": ["API", "App: Android emulator"],
+      "stopAll": true,
+      "preLaunchTask": "API: prepare environment"
+    },
+    {
+      "name": "API + App: iOS simulator / macOS",
+      "configurations": ["API", "App: iOS simulator / macOS"],
+      "stopAll": true,
+      "preLaunchTask": "API: prepare environment"
+    },
+    {
+      "name": "API + App: physical phone",
+      "configurations": ["API (LAN, physical phone)", "App: physical phone"],
+      "stopAll": true,
+      "preLaunchTask": "API: prepare environment"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "computerIp",
+      "type": "promptString",
+      "description": "IP address of this computer in the local network (e.g. 192.168.1.42); the phone must be on the same network"
+    }
+  ]
+}

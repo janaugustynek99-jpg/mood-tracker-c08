@@ -1,0 +1,7 @@
+.DS_Store
+# Python / API
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
