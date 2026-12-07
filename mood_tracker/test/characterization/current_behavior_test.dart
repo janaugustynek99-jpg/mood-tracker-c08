@@ -52,9 +52,11 @@ void main() {
       when(() => api.createMood(any(), any()))
           .thenThrow(ApiException('POST /moods failed', statusCode: 401));
 
-      final entry = await repo.addMood(3, null);
+      final result = await repo.addMood(3, null);
 
-      expect(entry.score, 3);
+      expect(result.entry.score, 3);
+      // Po zmianie (spec.md AC3): wynik mówi, że wpis NIE trafił na serwer.
+      expect(result.savedToServer, isFalse);
       verify(() => db.insertMood(any())).called(1);
     });
 
@@ -62,19 +64,23 @@ void main() {
       when(() => api.createMood(any(), any())).thenAnswer((_) async =>
           MoodEntry(id: '42', score: 7, createdAt: DateTime.utc(2026, 10, 5)));
 
-      final entry = await repo.addMood(7, null);
+      final result = await repo.addMood(7, null);
 
-      expect(entry.id, '42');
+      expect(result.entry.id, '42');
+      expect(result.savedToServer, isTrue);
       verify(() => db.insertMood(any())).called(1);
     });
   });
 
   group('ApiClient', () {
-    test('[ZMIENIANE] odpowiedź 401 → ApiException(401), brak próby odświeżenia',
+    // Zaktualizowane po zmianie: wcześniej brak próby odświeżenia (verifyNever),
+    // teraz jedna próba; gdy odświeżenie się nie uda, nadal ApiException(401).
+    test('[ZMIENIANE] 401 i nieudane odświeżenie → ApiException(401)',
         () async {
       final client = MockHttp();
       final auth = MockAuth();
       when(() => auth.getAccessToken()).thenAnswer((_) async => 'expired');
+      when(() => auth.refreshTokens()).thenAnswer((_) async => false);
       when(() => client.get(any(), headers: any(named: 'headers')))
           .thenAnswer((_) async => http.Response('{"detail":"x"}', 401));
 
@@ -84,7 +90,7 @@ void main() {
         api.get('/moods'),
         throwsA(isA<ApiException>().having((e) => e.statusCode, 'status', 401)),
       );
-      verifyNever(() => auth.getRefreshToken());
+      verify(() => auth.refreshTokens()).called(1);
     });
   });
 
@@ -100,13 +106,14 @@ void main() {
   });
 
   group('AddMoodScreen', () {
-    testWidgets('[ZMIENIANE] "Save Entry" zamyka ekran natychmiast, bez komunikatu',
+    // Zaktualizowane po zmianie: wcześniej ekran zamykał się natychmiast.
+    testWidgets('[ZMIENIANE] dopóki zapis trwa, ekran zostaje otwarty, a przycisk jest zablokowany',
         (tester) async {
       final repo = MockRepo();
       when(() => repo.getAllMoods()).thenAnswer((_) async => []);
       // addMood nigdy się nie kończy: ekran i tak się zamyka.
       when(() => repo.addMood(any(), any()))
-          .thenAnswer((_) => Completer<MoodEntry>().future);
+          .thenAnswer((_) => Completer<AddMoodResult>().future);
 
       await tester.pumpWidget(ProviderScope(
         overrides: [moodProvider.overrideWith((ref) => MoodNotifier(repo))],
@@ -128,8 +135,10 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
 
-      expect(find.byType(AddMoodScreen), findsNothing);
-      expect(find.byType(SnackBar), findsNothing);
+      expect(find.byType(AddMoodScreen), findsOneWidget);
+      final button = tester.widget<FilledButton>(
+          find.byWidgetPredicate((w) => w is FilledButton));
+      expect(button.onPressed, isNull);
     });
   });
 }

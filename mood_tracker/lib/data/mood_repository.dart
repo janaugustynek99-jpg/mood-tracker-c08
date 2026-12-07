@@ -2,6 +2,17 @@ import '../models/mood_entry.dart';
 import '../services/mood_api_service.dart';
 import 'database_helper.dart';
 
+/// Result of saving a mood entry.
+class AddMoodResult {
+  final MoodEntry entry;
+
+  /// True when the study server confirmed the entry; false when it was
+  /// stored on this phone only.
+  final bool savedToServer;
+
+  const AddMoodResult(this.entry, {required this.savedToServer});
+}
+
 class MoodRepository {
   final DatabaseHelper _dbHelper;
   final MoodApiService _apiService;
@@ -23,16 +34,16 @@ class MoodRepository {
     }
   }
 
-  Future<MoodEntry> addMood(int score, String? note) async {
+  Future<AddMoodResult> addMood(int score, String? note) async {
     try {
       final entry = await _apiService.createMood(score, note);
       await _dbHelper.insertMood(entry.toMap());
-      return entry;
+      return AddMoodResult(entry, savedToServer: true);
     } catch (e) {
       // API failed — save locally only
       final entry = MoodEntry(score: score, note: note);
       await _dbHelper.insertMood(entry.toMap());
-      return entry;
+      return AddMoodResult(entry, savedToServer: false);
     }
   }
 

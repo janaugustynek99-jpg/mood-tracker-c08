@@ -40,6 +40,34 @@ class AuthService {
     await _storage.delete(key: _refreshTokenKey);
   }
 
+  /// Exchanges the stored refresh token for a new token pair.
+  ///
+  /// Returns true on success. On any failure the stored tokens are deleted,
+  /// so the next app start shows the login screen.
+  Future<bool> refreshTokens() async {
+    final refreshToken = await getRefreshToken();
+    if (refreshToken == null) return false;
+    try {
+      // The API reads refresh_token as a query parameter (auth_router.py).
+      final url = Uri.parse('$apiBaseUrl/auth/refresh')
+          .replace(queryParameters: {'refresh_token': refreshToken});
+      final response = await _client.post(url);
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        await saveTokens(
+          data['access_token'] as String,
+          data['refresh_token'] as String,
+        );
+        return true;
+      }
+    } on Exception {
+      // Network error: keep the tokens, the user may simply be offline.
+      return false;
+    }
+    await deleteTokens();
+    return false;
+  }
+
   Future<void> login(String email, String password) async {
     final url = Uri.parse('$apiBaseUrl/auth/login');
     final response = await _client.post(
