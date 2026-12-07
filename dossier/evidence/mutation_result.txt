@@ -1,0 +1,12 @@
+zabity:  lib/services/api_client.dart: response.statusCode == 401 \&\& await -> response.statusCode == 403 \&\& await
+zabity:  lib/services/api_client.dart: response.statusCode == 401 \&\& await _authService.refreshTokens() -> response.statusCode == 401 \&\& !(await _authService.refreshTokens())
+PRZEŻYŁ: lib/services/api_client.dart: if (response.statusCode < 200 -> if (response.statusCode < 100
+zabity:  lib/services/auth_service.dart: if (response.statusCode == 200) { -> if (response.statusCode == 201) {
+zabity:  lib/services/auth_service.dart:     await deleteTokens();\n    return false; ->     return false;
+zabity:  lib/services/auth_service.dart:       return false;\n    }\n    await deleteTokens(); ->       await deleteTokens();\n      return false;\n    }\n    await deleteTokens();
+zabity:  lib/services/auth_service.dart: 'refresh_token': refreshToken -> 'refresh_token': 'x'
+zabity:  lib/data/mood_repository.dart: return AddMoodResult(entry, savedToServer: false); -> return AddMoodResult(entry, savedToServer: true);
+zabity:  lib/data/mood_repository.dart: return AddMoodResult(entry, savedToServer: true); -> return AddMoodResult(entry, savedToServer: false);
+zabity:  lib/screens/add_mood_screen.dart: onPressed: _saving ? null : _submitMood -> onPressed: _submitMood
+zabity:  lib/screens/add_mood_screen.dart: ? AddMoodScreen.savedMessage -> ? AddMoodScreen.localOnlyMessage
+WYNIK: zabite 10 / 11 mutantów
