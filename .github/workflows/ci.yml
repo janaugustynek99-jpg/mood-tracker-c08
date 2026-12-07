@@ -44,6 +44,12 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter test test/widgets/mood_card_golden_test.dart
+      - name: Upload golden diff images on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: mood_tracker/test/widgets/failures/
 
   api:
     name: API smoke test (synthetic data)
