@@ -1,6 +1,6 @@
 # spec.md: odnawianie sesji i widoczny wynik zapisu wpisu
 
-- **Branch:** `feature/save-feedback-token-refresh`
+- **Branch:** `feature/session-refresh-save-feedback`
 - **Powiązane:** Krok 0 (obserwacja), Krok 1 (T5, T10), ADR-001, US1, US2.
 
 ## Kontekst

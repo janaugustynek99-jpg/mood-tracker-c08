@@ -2,7 +2,7 @@
 
 ## Zmiana
 Odnawianie sesji po 401 i widoczny wynik zapisu wpisu, zgodnie ze [spec.md](spec.md).
-- Branch: `feature/save-feedback-token-refresh`
+- Branch: `feature/session-refresh-save-feedback`
 - Pull request: `[link do PR, uzupełnia agent/Jan]`
 
 ## Kolejność pracy (historia git)

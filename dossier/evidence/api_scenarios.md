@@ -54,7 +54,7 @@ Uwaga bezpieczeństwa: refresh token w adresie URL może trafiać do logów serw
 1. API z `ACCESS_TOKEN_EXPIRE_MINUTES=1`; aplikacja na emulatorze z `main` (stan z zipa).
 2. Zaloguj się jako `p01@study.example`, odczekaj 2 min, dodaj wpis z oceną 3 i notatką „test S7”.
 3. Sprawdź, czy wpis jest na liście w aplikacji, a potem w Swaggerze (`/docs`, zalogowany jako p01) `GET /moods`.
-4. Powtórz na branchu `feature/save-feedback-token-refresh` i zanotuj komunikat po zapisie.
+4. Powtórz na branchu `feature/session-refresh-save-feedback` i zanotuj komunikat po zapisie.
 Wynik (main): `[…]`  Wynik (feature): `[…]`
 
 ## S8. Dane syntetyczne z seedera (domyślne parametry: 6 osób, 14 dni)
