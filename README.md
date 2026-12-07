@@ -88,3 +88,13 @@ flutter test integration_test    # requires a running device or simulator
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `30` | API |
 | `REFRESH_TOKEN_EXPIRE_DAYS` | `7` | API |
 | `API_BASE_URL` (`--dart-define`) | `http://10.0.2.2:8000` | Mobile app |
+
+## Project dossier and CI (C08)
+
+- Project documentation for the C08 "Later Years" brief: [`dossier/`](dossier/README.md).
+- Agent instructions: [`AGENTS.md`](AGENTS.md).
+- CI: `.github/workflows/ci.yml` (Flutter analyze + tests on Ubuntu, golden tests on macOS, API smoke test).
+- Golden tests (`test/widgets/mood_card_golden_test.dart`) fail on Linux because the reference images
+  were rendered on another platform; run them on macOS.
+- To reproduce the session-expiry scenario, start the API with `ACCESS_TOKEN_EXPIRE_MINUTES=1`
+  and run `bash dossier/evidence/verify_api.sh`.
