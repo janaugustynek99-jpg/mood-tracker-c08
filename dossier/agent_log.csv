@@ -1,0 +1,12 @@
+data,krok,zadanie,narzedzie,model,czas_agenta_min,czas_czlowieka_min,commit_lub_plik,co_zweryfikowal_czlowiek,decyzja_czlowieka
+2026-12-07,0-1,Przegląd kodu i briefu; plan projektu,Claude Code,claude-opus-5-5,20,[DO UZUPEŁNIENIA],plan_C08_Later_Years.md (poza repo),[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-07,1,Założenie repo; import zipa bez zmian,Claude Code,claude-opus-5-5,5,[DO UZUPEŁNIENIA],51d5831,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-07,1,AGENTS.md i skrypty dowodowe (verify_api.sh; seed_stats.py),Claude Code,claude-opus-5-5,15,[DO UZUPEŁNIENIA],99b98ab,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-07,1,Uruchomienie API i testów; scenariusze S1-S8,Claude Code,claude-opus-5-5,20,[DO UZUPEŁNIENIA],dossier/evidence/api_scenarios.md,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-07,3,Characterization tests przed zmianą,Claude Code,claude-opus-5-5,20,[DO UZUPEŁNIENIA],2227cee,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-07,3,Zmiana: odnawianie sesji + wynik zapisu; testy AC1-AC5 (w tym glados),Claude Code,claude-opus-5-5,45,[DO UZUPEŁNIENIA],31b0b2f,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-07,3,Mutation testing (11 mutantów),Claude Code,claude-opus-5-5,10,[DO UZUPEŁNIENIA],11ab5e0,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-08,0-5,Szkice dossier (kroki 0-5; C4; ADR; spec; polityka; koszty),Claude Code,claude-opus-5-5,40,[DO UZUPEŁNIENIA],dossier/,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-08,4,Workflow CI (GitHub Actions),Claude Code,claude-opus-5-5,10,[DO UZUPEŁNIENIA],.github/workflows/ci.yml,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-08,3,Analiza golden testów; nowe wzorce na Linuksie; CI bez macOS,Claude Code,claude-opus-5-5,15,[DO UZUPEŁNIENIA],dossier (commit "test: wzorce golden…"),[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-08,3-5,Wersja do oddania pisemnego: review i handover dla prowadzącego; lista kontrolna; wiadomość do prowadzącego,Claude Code,claude-opus-5-5,25,[DO UZUPEŁNIENIA],dossier/,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
