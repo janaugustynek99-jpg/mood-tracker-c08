@@ -23,7 +23,7 @@ Twierdzenia sformułował agent (Claude Code) podczas przeglądu kodu, a potem s
 | T8 | Ocena jest ograniczona do 1–10 po stronie serwera. | Scenariusz S3. | `schemas.py` `Field(ge=1, le=10)`; S3: 11 → 422, 0 → 422. | prawdziwe | `[ ]` |
 | T9 | Godzina wpisu jest wyświetlana w czasie lokalnym uczestnika poprawnie. | Odpowiedź API (S4) + test. | API zwraca czas UTC bez strefy; `mood_entry.dart:63` `DateTime.parse` traktuje go jako lokalny; test characterization „created_at bez strefy…”. | fałszywe (przesunięcie o 1–2 h w Polsce) | `[ ]` |
 | T10 | Użytkownik dostaje potwierdzenie, że wpis został zapisany. | Kod + widget test. | `add_mood_screen.dart:22-28` `pop` bez `await` i bez komunikatu; test characterization „[ZMIENIANE] Save Entry…” na `2227cee`. | fałszywe | `[ ]` |
-| T11 | Aplikacja jest przystosowana do dużych czcionek systemowych. | Przegląd kodu. | Brak kodu ograniczającego skalowanie; zachowanie przy dużej czcionce wymaga uruchomienia na urządzeniu. | niesprawdzalne bez urządzenia | `[DO UZUPEŁNIENIA: sprawdź na emulatorze z czcionką 200%]` |
+| T11 | Aplikacja jest przystosowana do dużych czcionek systemowych. | Przegląd kodu. | Brak kodu ograniczającego skalowanie; zachowanie przy dużej czcionce wymaga uruchomienia na urządzeniu. | niesprawdzalne bez urządzenia | 🟡 `[DO UZUPEŁNIENIA: sprawdź na emulatorze z czcionką 200%]` |
 | T12 | Aplikacja ma przycisk wylogowania. | Grep `logout` w `lib/screens`. | Metoda `logout()` istnieje (`auth_provider.dart:44`), ale żaden ekran jej nie wywołuje. | fałszywe | `[ ]` |
 
 ## AGENTS.md

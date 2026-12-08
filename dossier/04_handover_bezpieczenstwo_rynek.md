@@ -1,12 +1,11 @@
 # Krok 4: handover, bezpieczeństwo i droga na rynek
 
 ## CI (GitHub Actions)
-Workflow `.github/workflows/ci.yml`, trzy zadania:
-1. **Flutter (ubuntu):** `flutter pub get`, `flutter analyze`, sprawdzenie reguły R1, wszystkie testy poza golden.
-2. **Flutter golden (macOS):** testy golden na platformie, na której prawdopodobnie powstały wzorce.
-3. **API (ubuntu):** instalacja zależności, dane syntetyczne, uruchomienie API, `dossier/evidence/verify_api.sh` (w tym scenariusz wygaśnięcia tokenu).
+Workflow `.github/workflows/ci.yml`, dwa zadania:
+1. **Flutter (ubuntu):** `flutter pub get`, `flutter analyze`, sprawdzenie reguły R1, wszystkie testy (w tym golden). Przy błędzie golden zapisuje obrazy różnic jako artefakt.
+2. **API (ubuntu):** instalacja zależności, dane syntetyczne, uruchomienie API, `dossier/evidence/verify_api.sh` (w tym scenariusz wygaśnięcia tokenu).
 
-Dowód udanego uruchomienia: `[link do zielonego runu, uzupełnić po pierwszym przebiegu]`
+Dowód udanego uruchomienia: https://github.com/janaugustynek99-jpg/mood-tracker-c08/actions/runs/48054630647 (branch `dossier`, 2026-12-08, wszystkie zadania: success)
 
 ## Polityka bezpieczeństwa pracy z agentami AI
 1. **Uprawnienia.** Agent pracuje na osobnym branchu, z dostępem tylko do tego repozytorium (aplikacja GitHub zainstalowana na jedno repo). Agent nie ma uprawnień do merge'a do `main` ani do zmiany ustawień repozytorium; merge wykonuje człowiek po review człowieka.
@@ -17,17 +16,32 @@ Dowód udanego uruchomienia: `[link do zielonego runu, uzupełnić po pierwszym 
 6. **Ujawnianie AI.** Każdy commit z udziałem agenta ma linie `AI-assisted:`, `Decision:`, `Time:`, `Verified:`; PR zawiera sekcję o udziale AI. Na tej podstawie prowadzony jest `dossier/agent_log.csv`.
 7. **Odpowiedzi klienta.** Wprowadza je wyłącznie człowiek; agent nie zgaduje, co klient by odpowiedział.
 
-## Handover test (10 minut z parą)
-`[DO UZUPEŁNIENIA PRZEZ JANA]`
-- Para: `[…]`, data: `[…]`
-- Czy uruchomili API i aplikację tylko z `README.md`: `[tak/nie, czas]`
+## Handover test
+Tryb eksternistyczny, oddanie pisemne: **test przekazania wykonuje prowadzący podczas oceny**, uruchamiając projekt wyłącznie na podstawie `README.md`.
+
+### Instrukcja dla prowadzącego (cel: 10 minut)
+1. `git clone` repozytorium, branch `main` (po merge) albo `dossier`.
+2. API: `cd mood-tracker-api && python3 scripts/bootstrap.py && venv/bin/uvicorn app.main:app --reload`, potem `http://127.0.0.1:8000/docs`.
+3. Logowanie w Swaggerze: `p01@study.example` / `demo1234`.
+4. Aplikacja: `cd mood_tracker && flutter pub get && flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000` (emulator Androida).
+5. Testy: `flutter test` (oczekiwane: wszystkie zielone).
+6. Scenariusz z obserwacji: API z `ACCESS_TOKEN_EXPIRE_MINUTES=1` + `bash dossier/evidence/verify_api.sh`.
+7. Zapisać w tabeli poniżej każdą niejasność i czas.
 
 ### Protokół luk
-| # | Co było niejasne / nie działało | Kto zgłosił | Poprawka (commit) |
-|---|---|---|---|
-| 1 | `[…]` | `[…]` | `[…]` |
+**A. Przebieg próbny agenta w czystym środowisku** (Linux, bez wcześniejszej konfiguracji, 2026-12-07; uruchomienie tylko z README):
+| # | Luka / obserwacja | Poprawka |
+|---|---|---|
+| A1 | Golden testy nie przechodziły (inna platforma niż wzorce). | Wzorce wygenerowane ponownie na Linuksie, opis w README. |
+| A2 | README nie mówiło, jak odtworzyć scenariusz wygaśnięcia sesji. | Dodane do README (`ACCESS_TOKEN_EXPIRE_MINUTES=1`, `verify_api.sh`). |
+| A3 | README wymaga Pythona 3.11+; sprawdzono, że działa także 3.13 z przypiętymi wersjami. | Brak zmian (informacja w dossier). |
+| A4 | `flutter` uruchomiony jako root wyświetla ostrzeżenie; nie blokuje pracy. | Brak zmian. |
+| A5 | Brak informacji o tym, gdzie jest dokumentacja projektu. | Sekcja „Project dossier and CI” w README. |
 
-Luki znane przed testem (agent): golden testy nie przechodzą na Linuksie; README nie mówi, jak uruchomić API na Pythonie 3.13 (sprawdzone: działa z przypiętymi wersjami); brak informacji, że do scenariusza wygaśnięcia sesji trzeba ustawić `ACCESS_TOKEN_EXPIRE_MINUTES=1`.
+**B. Test przekazania przez prowadzącego**
+| # | Co było niejasne / nie działało | Czas | Uwagi |
+|---|---|---|---|
+| B1 | `[uzupełnia prowadzący]` | | |
 
 ## Ścieżka regulacyjna i dokumenty
 Przyjęte przeznaczenie (Krok 2): zbieranie danych badawczych, **nie wyrób medyczny**. Ścieżka MDR (ocena zgodności, oznakowanie CE) nie dotyczy, dopóki przeznaczenie się nie zmieni.
@@ -46,7 +60,7 @@ Dokumenty potrzebne mimo to:
 Jeśli przeznaczenie zmieni się na medyczne (alerty, ocena ryzyka): reguła 11 MDR, system zarządzania jakością (ISO 13485), cykl życia oprogramowania (IEC 62304), zarządzanie ryzykiem (ISO 14971), ocena kliniczna, jednostka notyfikowana. To praktycznie wyklucza budżet 8 000 zł.
 
 ## Koszty
-Ceny sprawdzone 2026-12-07; `[DO PONOWNEJ WERYFIKACJI PRZEZ JANA przed oddaniem]`.
+Ceny sprawdzone 2026-12-07; 🟡 `[DO PONOWNEJ WERYFIKACJI PRZEZ JANA przed oddaniem]`.
 
 ### Jednorazowe
 | Pozycja | Kwota netto | Typ | Źródło |

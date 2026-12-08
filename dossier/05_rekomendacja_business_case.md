@@ -12,7 +12,7 @@ Uczestnicy, którzy podczas onboardingu samodzielnie dodadzą wpis testowy, korz
 2. Zmiana z Kroku 3 usuwa przyczynę i daje uczestnikowi komunikat; potwierdzone testami AC1–AC5 i mutation testingiem (10/11).
 3. Wariant „tylko telefon” to ok. 42 h pracy zespołu w 3 tygodnie [założenie: 4 min na rozmowę], sprzeczne z briefem.
 4. Pełna adaptacja (PERT 87,5 h) jest na granicy budżetu, a w scenariuszu pesymistycznym go przekracza.
-5. `[DO UZUPEŁNIENIA PRZEZ JANA: wynik sprawdzenia z osobami 65+ na danych syntetycznych, np. „4 z 5 osób samodzielnie dodało wpis w < 2 min”]`
+5. 🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: wynik sprawdzenia z osobami 65+ na danych syntetycznych, np. „4 z 5 osób samodzielnie dodało wpis w < 2 min”]`
 
 ### Ograniczenia
 - Estymacje i czasy rozmów to założenia, nie pomiary.
@@ -31,11 +31,17 @@ Uczestnicy, którzy podczas onboardingu samodzielnie dodadzą wpis testowy, korz
 | **Koszt na uczestnika (÷ 30)** | **~244–258 zł** | |
 
 Porównanie z budżetem: jednorazowo ~7 250 zł ≤ 8 000 zł (zapas ~750 zł, ok. 9%); miesięcznie ~25–70 zł ≤ 250 zł.
-Do TCO nie wliczono czasu pracy zespołu (~27 h w wariancie C [założenie]); stawka zespołu `[DO UZUPEŁNIENIA: zapytać klienta]`.
+Do TCO nie wliczono czasu pracy zespołu (~27 h w wariancie C [założenie]); stawka zespołu 🟡 `[DO UZUPEŁNIENIA: zapytać klienta]`.
 
 ## Praca z agentami AI (z `agent_log.csv`)
-`[DO UZUPEŁNIENIA PRZEZ JANA na końcu projektu: suma czasu agenta, suma czasu weryfikacji przez człowieka, koszt (np. subskrypcja / tokeny)]`
-Stan na 2026-12-08: zob. `agent_log.csv` (czas agenta ok. 3 h, czas człowieka do uzupełnienia).
+| Miara | Wartość | Typ |
+|---|---|---|
+| Liczba zadań zleconych agentowi | 11 | [dziennik] |
+| Łączny czas pracy agenta | 225 min (3 h 45 min) | [dziennik] |
+| Łączny czas weryfikacji przez autora | 🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: suma kolumny czas_czlowieka_min]` | [dziennik] |
+| Koszt narzędzia AI | 🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: np. część miesięcznej subskrypcji Claude przypadająca na projekt]` | [cennik] |
+
+Obserwacja: agent wykonał większość pracy przygotowawczej (analiza kodu, testy, szkice), ale każde twierdzenie ma dowód możliwy do sprawdzenia bez agenta (`plik:linia`, test, skrypt w `evidence/`). Najcenniejsze okazało się uruchamianie scenariuszy (S5, characterization testy), a nie sama analiza kodu.
 
 ## Pitch (5 minut): szkielet
 1. **Problem (30 s):** 30 osób 65+, 21 dni, nikt nie może wypaść przez telefon.

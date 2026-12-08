@@ -8,3 +8,5 @@ data,krok,zadanie,narzedzie,model,czas_agenta_min,czas_czlowieka_min,commit_lub_
 2026-12-07,3,Mutation testing (11 mutantów),Claude Code,claude-opus-5-5,10,[DO UZUPEŁNIENIA],11ab5e0,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
 2026-12-08,0-5,Szkice dossier (kroki 0-5; C4; ADR; spec; polityka; koszty),Claude Code,claude-opus-5-5,40,[DO UZUPEŁNIENIA],dossier/,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
 2026-12-08,4,Workflow CI (GitHub Actions),Claude Code,claude-opus-5-5,10,[DO UZUPEŁNIENIA],.github/workflows/ci.yml,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-08,3,Analiza golden testów; nowe wzorce na Linuksie; CI bez macOS,Claude Code,claude-opus-5-5,15,[DO UZUPEŁNIENIA],dossier (commit "test: wzorce golden…"),[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-08,3-5,Wersja do oddania pisemnego: review i handover dla prowadzącego; lista kontrolna; wiadomość do prowadzącego,Claude Code,claude-opus-5-5,25,[DO UZUPEŁNIENIA],dossier/,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]

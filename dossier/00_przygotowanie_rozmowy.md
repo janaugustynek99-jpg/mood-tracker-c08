@@ -42,15 +42,17 @@ Dowody:
 
 Znaczenie dla badania: 21 dni × 1 wpis to wpisy robione zwykle wiele godzin po zalogowaniu. Bez zmiany duża część wpisów mogłaby zostać w telefonach, a uczestnik nie miałby żadnego sygnału, że coś jest nie tak. To bezpośrednio grozi „wypadnięciem z badania” z przyczyn technicznych.
 
-Ograniczenie: pełny scenariusz na urządzeniu (logowanie → odczekanie → wpis → sprawdzenie w API) wymaga uruchomienia aplikacji na emulatorze. `[DO UZUPEŁNIENIA PRZEZ JANA: wykonaj scenariusz z evidence/api_scenarios.md, sekcja S7, i wpisz wynik]`.
+Ograniczenie: pełny scenariusz na urządzeniu (logowanie → odczekanie → wpis → sprawdzenie w API) wymaga uruchomienia aplikacji na emulatorze. 🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: wykonaj scenariusz z evidence/api_scenarios.md, sekcja S7, i wpisz wynik]`.
 
 ## 5. Po rozmowie: co zmieniły odpowiedzi klienta
-`[DO UZUPEŁNIENIA PRZEZ JANA: data rozmowy / korespondencji, odpowiedzi na P1–P5 własnymi słowami klienta]`
+🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: data rozmowy z prowadzącym w roli klienta; odpowiedzi na P1–P5 możliwie słowami klienta. Agent nie może ich wpisać: zasady kursu, sekcja 4.]`
+
+Po rozmowie zaktualizuj też: ADR-001 (status), warianty w Kroku 2 (proporcja osób z aplikacją, godziny zespołu) i liczby w Kroku 5.
 
 | Pytanie | Odpowiedź klienta | Co zmienia w zakresie projektu |
 |---|---|---|
-| P1 | `[DO UZUPEŁNIENIA]` | `[DO UZUPEŁNIENIA]` |
-| P2 | `[DO UZUPEŁNIENIA]` | `[DO UZUPEŁNIENIA]` |
-| P3 | `[DO UZUPEŁNIENIA]` | `[DO UZUPEŁNIENIA]` |
-| P4 | `[DO UZUPEŁNIENIA]` | `[DO UZUPEŁNIENIA]` |
-| P5 | `[DO UZUPEŁNIENIA]` | `[DO UZUPEŁNIENIA]` |
+| P1 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
+| P2 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
+| P3 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
+| P4 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
+| P5 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |

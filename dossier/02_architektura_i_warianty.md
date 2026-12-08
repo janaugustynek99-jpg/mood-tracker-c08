@@ -52,7 +52,7 @@ C4Container
 - **Czy to wyrób medyczny?** Według art. 2 pkt 1 MDR (rozporządzenie (UE) 2017/745) wyrobem jest oprogramowanie przeznaczone przez producenta do celów medycznych (m.in. diagnozowanie, monitorowanie, leczenie choroby). Przy powyższym przeznaczeniu aplikacja wyłącznie zbiera dane badawcze i nie przetwarza ich na korzyść konkretnego pacjenta. Zgodnie ze schematem decyzyjnym MDCG 2019-11 (krok 3: czy oprogramowanie wykonuje działanie na danych wykraczające poza przechowywanie, archiwizację, komunikację lub proste wyszukiwanie?) aplikacja jedynie przechowuje i przesyła dane. **Wniosek wstępny: nie jest wyrobem medycznym.**
 - **Granica:** jeśli zespół miałby reagować na niskie oceny (np. alert dla psychologa) albo aplikacja miałaby oceniać ryzyko depresji, przeznaczenie staje się medyczne i trzeba powtórzyć kwalifikację (reguła 11 załącznika VIII MDR, prawdopodobnie klasa IIa lub wyższa). Pytanie P5 z Kroku 0.
 - **Co obowiązuje zawsze:** RODO. Ocena nastroju to dana dotycząca zdrowia (art. 4 pkt 15, art. 9 RODO). Potrzebne: podstawa przetwarzania (zgoda uczestnika w badaniu lub art. 9 ust. 2 lit. j), informacja dla uczestnika, prawdopodobnie DPIA (art. 35: dane szczególnej kategorii, osoby starsze jako grupa wymagająca szczególnej ochrony), umowa powierzenia z dostawcą hostingu, hosting w EOG.
-- `[DO UZUPEŁNIENIA PRZEZ JANA: potwierdź z odpowiedzią klienta na P5]`
+- 🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: potwierdź z odpowiedzią klienta na P5]`
 
 ## Wymagania (user stories, priorytet MoSCoW)
 | ID | Historia | Kryterium akceptacji (testowalne) | Priorytet |
@@ -65,7 +65,7 @@ C4Container
 | US6 | Jako badacz chcę, żeby wpisy niewysłane trafiły na serwer później. | Po odzyskaniu sieci wpisy lokalne są wysyłane bez duplikatów. | Should |
 
 ## Warianty dla klienta
-Wolumen: 30 osób × 21 dni = **630 wpisów**. Koszt pracy zespołu liczony jako godziny; stawka zespołu `[DO UZUPEŁNIENIA: zapytać klienta]`. Stawka dewelopera **[założenie]** 90 zł/h netto.
+Wolumen: 30 osób × 21 dni = **630 wpisów**. Koszt pracy zespołu liczony jako godziny; stawka zespołu 🟡 `[DO UZUPEŁNIENIA: zapytać klienta]`. Stawka dewelopera **[założenie]** 90 zł/h netto.
 
 ### Wariant A: uproszczenie procesu (telefon + papier, bez aplikacji)
 - Badacz dzwoni codziennie albo uczestnik wypełnia papierowy dzienniczek, odbierany po badaniu.

@@ -50,7 +50,7 @@ POST /auth/refresh  body {"refresh_token":…}  -> 422 (API oczekuje parametru w
 Uwaga bezpieczeństwa: refresh token w adresie URL może trafiać do logów serwera i proxy.
 
 ## S7. Scenariusz na urządzeniu (do wykonania przez autora)
-`[DO UZUPEŁNIENIA PRZEZ JANA]`
+🟡 `[DO UZUPEŁNIENIA PRZEZ JANA]`
 1. API z `ACCESS_TOKEN_EXPIRE_MINUTES=1`; aplikacja na emulatorze z `main` (stan z zipa).
 2. Zaloguj się jako `p01@study.example`, odczekaj 2 min, dodaj wpis z oceną 3 i notatką „test S7”.
 3. Sprawdź, czy wpis jest na liście w aplikacji, a potem w Swaggerze (`/docs`, zalogowany jako p01) `GET /moods`.

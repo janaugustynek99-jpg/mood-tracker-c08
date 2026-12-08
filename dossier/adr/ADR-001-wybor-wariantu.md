@@ -1,6 +1,6 @@
 # ADR-001: Wybór wariantu zbierania danych w badaniu C08
 
-- **Status:** proponowany (`[DO UZUPEŁNIENIA PRZEZ JANA: zaakceptowany / zmieniony po rozmowie z klientem]`)
+- **Status:** proponowany (🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: zaakceptowany / zmieniony po rozmowie z klientem]`)
 - **Data:** 2026-12-08
 - **Autor:** Jan (szkic: agent Claude Code)
 
