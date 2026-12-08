@@ -26,24 +26,8 @@ jobs:
           if grep -rn "api_client\|database_helper" lib/screens; then
             echo "R1 violated"; exit 1
           fi
-      - name: Unit and widget tests (golden tests run in the macOS job)
-        run: flutter test $(find test -name '*_test.dart' ! -path '*golden*' | sort)
-
-  flutter-golden:
-    name: Flutter golden tests (macOS, the platform the reference images come from)
-    runs-on: macos-latest
-    defaults:
-      run:
-        working-directory: mood_tracker
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.35.7'
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter test test/widgets/mood_card_golden_test.dart
+      - name: Unit, widget and golden tests
+        run: flutter test
       - name: Upload golden diff images on failure
         if: failure()
         uses: actions/upload-artifact@v4

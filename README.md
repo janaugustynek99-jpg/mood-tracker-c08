@@ -93,8 +93,8 @@ flutter test integration_test    # requires a running device or simulator
 
 - Project documentation for the C08 "Later Years" brief: [`dossier/`](dossier/README.md).
 - Agent instructions: [`AGENTS.md`](AGENTS.md).
-- CI: `.github/workflows/ci.yml` (Flutter analyze + tests on Ubuntu, golden tests on macOS, API smoke test).
-- Golden tests (`test/widgets/mood_card_golden_test.dart`) fail on Linux because the reference images
-  were rendered on another platform; run them on macOS.
+- CI: `.github/workflows/ci.yml` (Flutter analyze, architecture rule, all tests incl. golden on Ubuntu; API smoke test).
+- Golden reference images were regenerated on Linux (Flutter 3.35.7) to match CI; the old images
+  differed only in text anti-aliasing (0.32% of pixels, see dossier/03).
 - To reproduce the session-expiry scenario, start the API with `ACCESS_TOKEN_EXPIRE_MINUTES=1`
   and run `bash dossier/evidence/verify_api.sh`.
