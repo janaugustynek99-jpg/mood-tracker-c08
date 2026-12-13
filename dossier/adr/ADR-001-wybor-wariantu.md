@@ -1,7 +1,7 @@
 # ADR-001: Wybór wariantu zbierania danych w badaniu C08
 
-- **Status:** proponowany (🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: zaakceptowany / zmieniony po rozmowie z klientem]`)
-- **Data:** 2026-12-08
+- **Status:** proponowany, warunkowy. Rozmowa z klientem się nie odbyła; pytania P1–P5 wysłane na piśmie, bez odpowiedzi do dnia oddania (Krok 0, sekcja 5). Decyzja obowiązuje dla scenariusza bazowego (założenia Z1–Z7) i zmienia się według reguł poniżej.
+- **Data:** 2026-12-08, aktualizacja 2026-12-13 (rekomendacja warunkowa)
 - **Autor:** Jan (szkic: agent Claude Code)
 
 ## Kontekst
@@ -12,7 +12,7 @@
 - Pełna adaptacja (PERT 87,5 h) jest na granicy budżetu, a w wariancie pesymistycznym go przekracza.
 
 ## Decyzja
-Wybieramy **wariant C (mieszany)**: aplikacja dostosowana w okrojonym zakresie (niezawodny zapis, polski język, czytelny ekran wpisu, eksport dla badacza) dla osób, które w onboardingu samodzielnie dodadzą wpis testowy, oraz telefon lub papier dla pozostałych, z telefonem awaryjnym po 2 dniach bez wpisu.
+W scenariuszu bazowym **[założenie Z1–Z7, niepotwierdzone przez klienta]** wybieramy **wariant C (mieszany)**: aplikacja dostosowana w okrojonym zakresie (niezawodny zapis, polski język, czytelny ekran wpisu, eksport dla badacza) dla osób, które w onboardingu samodzielnie dodadzą wpis testowy, oraz telefon lub papier dla pozostałych, z telefonem awaryjnym po 2 dniach bez wpisu.
 
 Pierwszym krokiem technicznym jest zmiana opisana w `spec.md` (odnawianie sesji i widoczny wynik zapisu), bo bez niej żaden wariant z aplikacją nie daje wiarygodnych danych.
 
@@ -26,4 +26,13 @@ Pierwszym krokiem technicznym jest zmiana opisana w `spec.md` (odnawianie sesji 
 - (−) Dwa kanały danych: w analizie trzeba uwzględnić tryb zbierania jako zmienną.
 - (−) Onboarding (ok. 20 min na osobę) wymaga obecności lub rozmowy z badaczem.
 - (−) Przypomnienia (US5) i pełna synchronizacja w tle mogą nie zmieścić się w budżecie.
-- Warunek ponownego rozważenia: jeśli odpowiedź na P1 pokaże, że mniej niż ok. 1/3 uczestników używa smartfona codziennie, wybieramy wariant A.
+
+## Warunki zmiany decyzji
+Pełna tabela: Krok 2, „Rekomendacja warunkowa”. Najważniejsze reguły:
+- **P5:** jeśli protokół wymaga reakcji na bardzo niski nastrój → aplikacja staje się wyrobem medycznym; nie wdrażamy jej w tym budżecie, wybieramy wariant A z procedurą po stronie zespołu.
+- **P1:** jeśli mniej niż ok. 1/3 uczestników codziennie używa smartfona → wariant A. Jeśli więcej niż 2/3 → wariant C z mniejszym kanałem awaryjnym.
+- **P3:** jeśli zespół ma mniej niż ok. 9 h tygodniowo → wariant C z kanałem awaryjnym tylko papierowym.
+- **P2:** jeśli braki wystarczy znać po badaniu → eksport dla badacza (US3) schodzi do Could.
+- **P4:** jeśli wymagany jest dokładnie jeden wpis o stałej porze → +ok. 12 h; trzeba zawęzić zakres, żeby zmieścić się w 8 000 zł.
+
+Gdy odpowiedzi przyjdą, status zmienia się na „zaakceptowany” (odpowiedzi zgodne ze scenariuszem bazowym) albo „zastąpiony” nowym ADR.

@@ -1,28 +1,34 @@
-# 🟡 Do sprawdzenia przez Jana przed oddaniem
+# 🟡 Do zrobienia przez Jana przed oddaniem (ok. 45–60 min)
 
-Projekt przygotował w większości agent AI (Claude Code). Kurs ocenia **Twoją weryfikację i Twoje decyzje**, więc te punkty musisz wykonać sam. W dokumentach są oznaczone 🟡. Po zrobieniu wszystkiego usuń ten plik albo zostaw go z zaznaczonymi polami.
+Agent uzupełnił wszystko, co mógł: rozmowa z klientem opisana jako nieodbyta, rekomendacja warunkowa (02, 05, ADR-001), ceny z 2026-12-13 (04), gotowy mail. Zostały rzeczy, które kurs każe zrobić **Tobie**. Agent ich nie dotykał.
 
-## A. Tylko Ty (zasady kursu)
-- [ ] **Rozmowa z klientem** (prowadzący jako Barbara): zadaj pytania P1–P5 i wpisz odpowiedzi w `dossier/00_przygotowanie_rozmowy.md`, sekcja 5.
-- [ ] Po rozmowie zaktualizuj: status w `dossier/adr/ADR-001-wybor-wariantu.md`, kwalifikację w `02_…md` (linia o P5), liczby w wariantach (`02`) i w `05`.
-- [ ] **Tabela twierdzeń** (`dossier/01_ocena_prototypu.md`): przy każdym T1–T12 sprawdź dowód (otwórz `plik:linia` albo uruchom skrypt) i zaznacz `[x]` w ostatniej kolumnie. Zmień status, jeśli się nie zgadzasz.
-- [ ] **Decision / Verified:** w `dossier/agent_log.csv` uzupełnij kolumny `czas_czlowieka_min`, `co_zweryfikowal_czlowiek`, `decyzja_czlowieka` (11 wierszy). Commity mają te linie jako szablon; historii nie zmieniamy, więc obowiązuje dziennik.
-- [ ] Wpisz sumy w `05_rekomendacja_business_case.md` (czas weryfikacji, koszt narzędzia AI) i stawkę zespołu klienta, jeśli ją poznasz.
-- [ ] Sprawdź ceny (Hetzner, Apple, Google Play) i zaktualizuj datę w `04_…md` (sekcja Koszty).
+## 1. Tabela twierdzeń T1–T12 (ok. 20 min)
+Plik: `dossier/01_ocena_prototypu.md`, ostatnia kolumna.
+1. W katalogu repo uruchom: `bash dossier/evidence/pokaz_dowody_T1-T12.sh`. Skrypt tylko wypisuje fragmenty kodu, na które powołuje się tabela (nic nie zmienia).
+2. Dla każdego T porównaj wydruk z kolumną „Dowód”. Pytanie kontrolne: czy ten fragment naprawdę pokazuje to, co mówi status?
+   - T1, T2, T12: puste wyniki grep = brak funkcji → „fałszywe”.
+   - T3, T5, T8: dodatkowo przeczytaj S2, S5, S3 w `dossier/evidence/api_scenarios.md`.
+   - T11: bez emulatora zostaw „niesprawdzalne” i zaznacz `[x]` przy tym statusie (albo sprawdź emulator z czcionką 200%, ok. 10 min).
+3. Zaznacz `[x]`. Jeśli się nie zgadzasz, zmień status i dopisz jedno zdanie dlaczego.
+Bez terminala: te same pliki i linie otworzysz na GitHubie (branch `dossier`), klikając numer linii.
 
-## B. Zalecane (wzmacnia dowody)
-- [ ] Scenariusz S7 na emulatorze (`dossier/evidence/api_scenarios.md`): ok. 15 min, potwierdza obserwację z Kroku 0 na urządzeniu.
-- [ ] T11: emulator z czcionką systemową 200%, ekran dodawania wpisu.
-- [ ] Opcjonalnie: pokaż ekran dodawania wpisu 1–2 osobom 65+ (**tylko dane syntetyczne**) i wpisz wynik w `05`, dowód 5.
-- [ ] Przeczytaj cały `dossier/` i popraw sformułowania, z którymi się nie zgadzasz. Na panelu musisz umieć obronić każde zdanie.
+## 2. `dossier/agent_log.csv`, kolumny człowieka (ok. 15 min)
+Dla 12 wierszy uzupełnij `czas_czlowieka_min`, `co_zweryfikowal_czlowiek`, `decyzja_czlowieka`. Wpisuj zgodnie z prawdą, krótko, np.:
+- czas: ile minut faktycznie poświęciłeś na ten krok (czytanie, sprawdzanie); szacunek jest OK, byle uczciwy;
+- co zweryfikował: „przeczytałem diff”, „uruchomiłem skrypt z pkt 1”, „sprawdziłem ceny na stronach z 04”;
+- decyzja: „akceptuję”, „akceptuję z poprawką: …”, „odrzucam: …”.
+Wiersz 12 to dzisiejsza aktualizacja (rekomendacja warunkowa, ceny, mail): przeczytaj zmiany w PR i oceń.
+Potem w `dossier/05_rekomendacja_business_case.md` wpisz sumę minut i koszt narzędzia AI (np. część miesięcznej subskrypcji).
 
-## C. Robi prowadzący przy ocenie (tryb pisemny bez drugiej pary)
-- [ ] Wyślij wiadomość: szkic w `dossier/wiadomosc_do_prowadzacego.md` (wpisz imię, nazwisko i numer albumu). Dodaj prowadzącego jako współpracownika repo (Settings → Collaborators).
-- Code review PR 2: instrukcja i lista samokontroli w `dossier/03_wklad_inzynierski.md`.
-- Handover test: instrukcja i protokół w `dossier/04_handover_bezpieczenstwo_rynek.md`.
+## 3. Przeczytaj to, czego musisz bronić (ok. 10 min)
+`02_…md` sekcja „Rekomendacja warunkowa” i `adr/ADR-001`. Jeśli jakaś reguła „jeśli X, to Y” Ci nie pasuje, popraw ją. Opcjonalnie sprawdź 1 cenę z `04` (link jest w tabeli).
 
-## D. Na końcu (Ty, nie agent)
-- [ ] Merge **PR 1** (dossier → main) po przeczytaniu.
-- [ ] Merge **PR 2** (zmiana w kodzie) **dopiero po review prowadzącego**.
-- [ ] Usuń stary branch `feature/save-feedback-token-refresh` (zawiera przypadkowy commit z dokumentacją; PR 2 używa `feature/session-refresh-save-feedback`).
-- [ ] Przećwicz 5-minutowy pitch (szkielet w `05`).
+## 4. Wysyłka (ok. 5 min)
+- Mail: `dossier/wiadomosc_do_prowadzacego.md`. Wpisz imię, nazwisko, numer albumu i wyślij z P1–P5.
+- Merge PR z aktualizacją do brancha `dossier`, potem PR 1 do `main` (po przeczytaniu). PR 2 dopiero po review prowadzącego.
+- Po odpowiedzi prowadzącego dodaj go jako współpracownika repo (Settings → Collaborators).
+
+## Opcjonalnie (wzmacnia dowody, nie jest konieczne)
+- Scenariusz S7 na emulatorze (`dossier/evidence/api_scenarios.md`), ok. 15 min.
+- Usuń stary branch `feature/save-feedback-token-refresh`.
+- Przećwicz 5-minutowy pitch (szkielet w `05`).

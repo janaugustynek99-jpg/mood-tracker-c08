@@ -42,17 +42,20 @@ Dowody:
 
 Znaczenie dla badania: 21 dni × 1 wpis to wpisy robione zwykle wiele godzin po zalogowaniu. Bez zmiany duża część wpisów mogłaby zostać w telefonach, a uczestnik nie miałby żadnego sygnału, że coś jest nie tak. To bezpośrednio grozi „wypadnięciem z badania” z przyczyn technicznych.
 
-Ograniczenie: pełny scenariusz na urządzeniu (logowanie → odczekanie → wpis → sprawdzenie w API) wymaga uruchomienia aplikacji na emulatorze. 🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: wykonaj scenariusz z evidence/api_scenarios.md, sekcja S7, i wpisz wynik]`.
+Ograniczenie: pełny scenariusz na urządzeniu (logowanie → odczekanie → wpis → sprawdzenie w API) wymaga uruchomienia aplikacji na emulatorze. Scenariusz S7 (`evidence/api_scenarios.md`) nie został wykonany na urządzeniu do dnia oddania; obserwacja opiera się na kodzie, scenariuszu API S5 i testach charakteryzujących (characterization tests).
 
-## 5. Po rozmowie: co zmieniły odpowiedzi klienta
-🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: data rozmowy z prowadzącym w roli klienta; odpowiedzi na P1–P5 możliwie słowami klienta. Agent nie może ich wpisać: zasady kursu, sekcja 4.]`
+## 5. Rozmowa z klientem: stan na dzień oddania
+**Rozmowa się nie odbyła.** Projekt realizuję w trybie eksternistycznym i oddaję w formie pisemnej (zgoda prowadzącego, który odgrywa klientkę Barbarę). Pytania P1–P5 z sekcji 3 wysłałem prowadzącemu na piśmie razem z oddaniem projektu (`wiadomosc_do_prowadzacego.md`). Do dnia oddania nie mam odpowiedzi.
 
-Po rozmowie zaktualizuj też: ADR-001 (status), warianty w Kroku 2 (proporcja osób z aplikacją, godziny zespołu) i liczby w Kroku 5.
+Konsekwencje dla dossier:
+- **Nie wpisuję żadnych odpowiedzi klienta.** Założenia Z1–Z7 z sekcji 2 pozostają niepotwierdzone i w całym dossier są oznaczone jako **[założenie]**.
+- Rekomendacja (Krok 2, ADR-001, Krok 5) jest **warunkowa**: dla każdego pytania zapisałem, jaka odpowiedź zmienia wariant albo zakres. Wariant C jest rekomendacją dla scenariusza bazowego, czyli przy założeniach Z1–Z7.
+- Liczby zależne od odpowiedzi (proporcja osób z aplikacją, godziny zespołu, stawka zespołu) są oznaczone jako **[założenie]** i policzone dla scenariusza bazowego.
 
-| Pytanie | Odpowiedź klienta | Co zmienia w zakresie projektu |
-|---|---|---|
-| P1 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
-| P2 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
-| P3 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
-| P4 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
-| P5 | 🟡 `[DO UZUPEŁNIENIA]` | 🟡 `[DO UZUPEŁNIENIA]` |
+| Pytanie | Odpowiedź klienta | Przyjęte założenie robocze | Co zmieni odpowiedź (zob. Krok 2, „Rekomendacja warunkowa”) |
+|---|---|---|---|
+| P1 | brak (pytanie wysłane na piśmie) | Z1: 1/3–2/3 uczestników codziennie używa własnego smartfona; przyjęto 20 z 30. | < 1/3 → wariant A; > 2/3 → wariant C z mniejszym kanałem awaryjnym. |
+| P2 | brak | Z3: zespół chce wiedzieć o braku wpisu po 2 dniach. | „Dopiero po badaniu” → eksport (US3) staje się Could, kanał awaryjny może być papierowy. |
+| P3 | brak | Z7: zespół ma ok. 9 h tygodniowo (27 h w 3 tygodnie). | < 9 h/tydz. → kanał awaryjny tylko papierowy; ≥ 14 h/tydz. i niski wynik P1 → wariant A (telefon). |
+| P4 | brak | Z2: jedna ocena dziennie, pora dowolna, notatka opcjonalna. | Wymóg „dokładnie jeden wpis o stałej porze” → walidacja na serwerze i przypomnienie (US5) jako Must, ok. +12 h; wariant C przestaje mieścić się w budżecie bez zdjęcia innej pozycji. |
+| P5 | brak | Z5, Z6: skala 1–10 dopuszczalna, brak reakcji klinicznej, wymogi RODO standardowe. | Wymóg reakcji na niski nastrój → ponowna kwalifikacja MDR, poza budżetem; inna skala → zmiana ekranu wpisu (mieści się w US4). |
