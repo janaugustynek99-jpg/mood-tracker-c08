@@ -60,25 +60,31 @@ Dokumenty potrzebne mimo to:
 Jeśli przeznaczenie zmieni się na medyczne (alerty, ocena ryzyka): reguła 11 MDR, system zarządzania jakością (ISO 13485), cykl życia oprogramowania (IEC 62304), zarządzanie ryzykiem (ISO 14971), ocena kliniczna, jednostka notyfikowana. To praktycznie wyklucza budżet 8 000 zł.
 
 ## Koszty
-Ceny sprawdzone 2026-12-07; 🟡 `[DO PONOWNEJ WERYFIKACJI PRZEZ JANA przed oddaniem]`.
+Ceny sprawdzone **2026-12-13** na stronach dostawców (źródła pod tabelami). Kursy walut: średnie kursy NBP z 2026-12-10 (tabela A), zaokrąglone: **1 USD = 4,10 zł**, **1 EUR = 4,45 zł** [cennik]. Kwoty netto, bez VAT.
 
 ### Jednorazowe
 | Pozycja | Kwota netto | Typ | Źródło |
 |---|---|---|---|
 | Dostosowanie aplikacji (wariant C, ok. 66 h × 90 zł) | ~5 900 zł | [założenie] | estymacja z Kroku 1 |
 | Testy z seniorami na danych syntetycznych + poprawki (ok. 12,7 h × 90 zł) | ~1 150 zł | [założenie] | estymacja z Kroku 1 |
-| Google Play: konto deweloperskie (jeśli dystrybucja przez test wewnętrzny) | 25 USD ≈ 100 zł | [cennik] | opłata jednorazowa, zob. źródła |
+| Google Play: konto deweloperskie (dystrybucja przez test wewnętrzny) | 25 USD ≈ 102 zł | [cennik] | Google Play Console Help, sprawdzone 2026-12-13 |
 | Druk instrukcji i dzienniczków awaryjnych | ~100 zł | [założenie] | |
 | **Razem** | **~7 250 zł** | | limit 8 000 zł |
 
 ### Miesięczne
 | Pozycja | Kwota netto / mies. | Typ | Źródło |
 |---|---|---|---|
-| Serwer VPS w UE (np. Hetzner CX23) | ok. 3,49 EUR + ewentualna podwyżka 2026 ≈ 15–25 zł | [cennik] | hetzner.com/cloud, whtop.com (2026-12-07) |
+| Serwer VPS w UE: Hetzner CX23 (2 vCPU, 4 GB RAM, Niemcy/Finlandia), z adresem IPv4 | 5,99 EUR ≈ 27 zł | [cennik] | hetzner.com/cloud/cost-optimized, sprawdzone 2026-12-13 |
+| Kopie zapasowe serwera (Hetzner Backups, 20% ceny serwera) | ~1,20 EUR ≈ 5 zł | [założenie] | wysokość dopłaty nie była sprawdzana przy tej aktualizacji |
 | Domena | ~5 zł (60 zł/rok) | [założenie] | |
 | Certyfikat TLS (Let's Encrypt) | 0 zł | [cennik] | |
-| Kopie zapasowe serwera | ~5 zł | [założenie] | |
-| Apple Developer Program, jeśli potrzebny iPhone (TestFlight) | 99 USD/rok ≈ 35 zł/mies. | [cennik] | developer.apple.com/support/enrollment |
-| **Razem** | **~25–70 zł** | | limit 250 zł |
+| **Razem (tylko Android)** | **~38 zł** | | limit 250 zł |
+| Apple Developer Program, jeśli potrzebny iPhone (TestFlight) | 99 USD/rok ≈ 406 zł/rok ≈ 34 zł/mies. | [cennik] | developer.apple.com/support/enrollment, sprawdzone 2026-12-13 |
+| **Razem (Android + iPhone)** | **~72 zł** | | limit 250 zł |
 
-Źródła cen: [Hetzner: dostosowanie cen](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), [whtop: Hetzner CX23](https://www.whtop.com/amp/plans/hetzner.com/144086), [Apple: rejestracja w programie](https://developer.apple.com/support/enrollment/), [Google Play: koszt konta](https://magora-systems.com/google-play-developer-account-cost/). Kursy walut **[założenie]**: 1 USD ≈ 4 zł, 1 EUR ≈ 4,3 zł.
+Uwagi do cen:
+- Hetzner podniósł ceny chmury od 15 czerwca 2026 (CX23: z 3,99 na 5,49 EUR bez IPv4). Wcześniejsza wersja dossier (2026-12-07) podawała starą cenę 3,49 EUR; poprawione.
+- W dniu sprawdzenia strona Hetzner oznaczała plany CX jako „currently unavailable”. Zamiennik w tej samej lokalizacji: CAX11 (ARM, 2 vCPU, 4 GB RAM) za 5,99 EUR bez IPv4, czyli ok. 6,50 EUR (~29 zł) z IPv4 [cennik + założenie dla ceny IPv4]. Zmienia to sumę miesięczną o ok. 2 zł.
+- Apple podaje cenę 99 USD „in local currency where available”, więc kwota w złotych przy zakupie może się nieco różnić.
+
+Źródła cen (sprawdzone 2026-12-13): [Hetzner: plany cost-optimized](https://www.hetzner.com/cloud/cost-optimized), [Hetzner: dostosowanie cen 2026](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), [Apple: Program Enrollment, sekcja Payment](https://developer.apple.com/support/enrollment/), [Google Play Console Help: rejestracja konta](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en), [kursy NBP z 2026-12-10 (comparic.pl)](https://comparic.pl/dolar-wznawia-wzrosty-euro-atakuje-445-zl-co-dzieje-sie-z-kursem-zlotego-10-12-2026-r/).
