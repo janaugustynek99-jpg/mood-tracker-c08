@@ -43,7 +43,7 @@ Przeżył: `statusCode < 200` → `< 100` w `ApiClient` (brak testu odpowiedzi 1
 Tryb eksternistyczny, oddanie pisemne: **code review wykonuje prowadzący podczas oceny** (pakiet, sekcja 2: „review … przeprowadza wskazana para albo sam prowadzący”). Merge PR wykonuje autor dopiero po tym review.
 
 ### Jak przeprowadzić review (dla prowadzącego, ok. 15 min)
-1. Otworzyć PR „Odnawianie sesji po 401 i widoczny wynik zapisu wpisu” (base: `dossier`).
+1. Otworzyć PR „Odnawianie sesji po 401 i widoczny wynik zapisu wpisu” (base: `main`).
 2. Przeczytać `dossier/spec.md` (AC1–AC5, R1–R2).
 3. Sprawdzić zielony przebieg CI w zakładce *Checks* albo lokalnie: `cd mood_tracker && flutter pub get && flutter test`.
 4. Przejść tabelę poniżej i zostawić review w PR (Approve / Request changes).

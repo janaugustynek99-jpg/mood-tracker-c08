@@ -5,12 +5,12 @@ Dokumentacja projektowa prowadzona krok po kroku według pakietu studenta.
 | Sekcja | Plik | Status |
 |---|---|---|
 | Krok 0: przygotowanie do rozmowy | [00_przygotowanie_rozmowy.md](00_przygotowanie_rozmowy.md) | gotowe; rozmowa się nie odbyła, pytania P1–P5 wysłane na piśmie |
-| Krok 1: ocena prototypu | [01_ocena_prototypu.md](01_ocena_prototypu.md) | dowody gotowe; statusy do potwierdzenia przez autora (`evidence/pokaz_dowody_T1-T12.sh`) |
+| Krok 1: ocena prototypu | [01_ocena_prototypu.md](01_ocena_prototypu.md) | gotowe; statusy T1–T12 potwierdzone przez autora (`evidence/pokaz_dowody_T1-T12.sh`) |
 | Krok 2: architektura, wymagania, warianty | [02_architektura_i_warianty.md](02_architektura_i_warianty.md), [adr/ADR-001-wybor-wariantu.md](adr/ADR-001-wybor-wariantu.md), [spec.md](spec.md) | gotowe; rekomendacja warunkowa (zależna od P1–P5) |
 | Krok 3: wkład inżynierski | [03_wklad_inzynierski.md](03_wklad_inzynierski.md) | zmiana i testy gotowe; review wykonuje prowadzący przy ocenie |
 | Krok 4: handover, bezpieczeństwo, rynek | [04_handover_bezpieczenstwo_rynek.md](04_handover_bezpieczenstwo_rynek.md) | gotowe; handover test wykonuje prowadzący przy ocenie |
 | Krok 5: rekomendacja i business case | [05_rekomendacja_business_case.md](05_rekomendacja_business_case.md) | gotowe; rekomendacja warunkowa, ceny z 2026-12-13 |
-| Lista rzeczy do zrobienia przez autora | [../DO_SPRAWDZENIA_PRZEZ_JANA.md](../DO_SPRAWDZENIA_PRZEZ_JANA.md) | 🟡 |
+| Lista rzeczy do zrobienia przez autora | [../DO_SPRAWDZENIA_PRZEZ_JANA.md](../DO_SPRAWDZENIA_PRZEZ_JANA.md) | prawie gotowe: mail, review PR 2 |
 | Dziennik pracy z agentem | [agent_log.csv](agent_log.csv) | uzupełniany na bieżąco |
 | Dowody (skrypty, wyniki) | [evidence/](evidence/) | |
 
