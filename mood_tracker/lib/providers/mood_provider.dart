@@ -11,9 +11,11 @@ class MoodNotifier extends StateNotifier<List<MoodEntry>> {
     state = await _repository.getAllMoods();
   }
 
-  Future<void> addMood(int score, String? note) async {
-    final entry = await _repository.addMood(score, note);
-    state = [entry, ...state];
+  /// Saves an entry and returns whether the study server received it.
+  Future<bool> addMood(int score, String? note) async {
+    final result = await _repository.addMood(score, note);
+    state = [result.entry, ...state];
+    return result.savedToServer;
   }
 
   Future<void> deleteMood(String id) async {

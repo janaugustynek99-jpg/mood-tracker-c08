@@ -5,13 +5,19 @@ import '../providers/mood_provider.dart';
 class AddMoodScreen extends ConsumerStatefulWidget {
   const AddMoodScreen({super.key});
 
+  static const savedMessage = 'Entry saved.';
+  static const localOnlyMessage =
+      'Saved on this phone only. It was not sent to the study server.';
+
   @override
   ConsumerState<AddMoodScreen> createState() => _AddMoodScreenState();
 }
 
 class _AddMoodScreenState extends ConsumerState<AddMoodScreen> {
   int _score = 5;
+  bool _saving = false;
   final _noteController = TextEditingController();
+
 
   @override
   void dispose() {
@@ -19,12 +25,22 @@ class _AddMoodScreenState extends ConsumerState<AddMoodScreen> {
     super.dispose();
   }
 
-  void _submitMood() {
-    ref.read(moodProvider.notifier).addMood(
+  Future<void> _submitMood() async {
+    setState(() => _saving = true);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final savedToServer = await ref.read(moodProvider.notifier).addMood(
           _score,
           _noteController.text.isEmpty ? null : _noteController.text,
         );
-    Navigator.pop(context);
+    if (!mounted) return;
+    navigator.pop();
+    messenger.showSnackBar(SnackBar(
+      content: Text(savedToServer
+          ? AddMoodScreen.savedMessage
+          : AddMoodScreen.localOnlyMessage),
+      duration: const Duration(seconds: 6),
+    ));
   }
 
   @override
@@ -80,8 +96,14 @@ class _AddMoodScreenState extends ConsumerState<AddMoodScreen> {
             ),
             const SizedBox(height: 24),
             FilledButton.icon(
-              onPressed: _submitMood,
-              icon: const Icon(Icons.check),
+              onPressed: _saving ? null : _submitMood,
+              icon: _saving
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.check),
               label: const Text('Save Entry'),
             ),
           ],
