@@ -13,18 +13,18 @@ Twierdzenia sformułował agent (Claude Code) podczas przeglądu kodu, a potem s
 
 | # | Twierdzenie agenta | Sposób sprawdzenia | Dowód | Status (agent) | Potwierdzone przez autora |
 |---|---|---|---|---|---|
-| T1 | Aplikacja przypomina uczestnikowi o codziennym wpisie. | Przegląd zależności i kodu. | `mood_tracker/pubspec.yaml`: brak pakietu powiadomień; brak kodu powiadomień w `lib/`. | fałszywe | `[ ]` |
-| T2 | Interfejs jest dostępny po polsku. | Grep tekstów, zależności. | Teksty po angielsku, np. `add_mood_screen.dart:34,43,85`; brak `flutter_localizations` w `pubspec.yaml`. | fałszywe | `[ ]` |
-| T3 | API pozwala na tylko jeden wpis dziennie. | Scenariusz S2. | `evidence/api_scenarios.md` S2: dwa wpisy → 201, 201; `mood_router.py:38-52` bez sprawdzania daty. | fałszywe | `[ ]` |
-| T4 | Wpis zrobiony bez dostępu do serwera zostanie później wysłany. | Przegląd kodu repozytorium. | `mood_repository.dart:31-36` zapis tylko lokalny; brak kodu ponownej wysyłki w `lib/`. | fałszywe | `[ ]` |
-| T5 | Aplikacja automatycznie odnawia sesję po wygaśnięciu tokenu. | Grep wywołań `/auth/refresh`, scenariusz S5, characterization test. | Brak wywołań w `lib/` (poza zapisem tokenu); S5: 401 po wygaśnięciu; test „[ZMIENIANE] 401 …” na commicie `2227cee`. | fałszywe | `[ ]` |
-| T6 | Badacz może pobrać dane wszystkich uczestników przez API. | Lista endpointów OpenAPI (S1). | Brak endpointów admin/eksport; zapytania filtrowane po użytkowniku `mood_router.py:69,102`. | fałszywe | `[ ]` |
-| T7 | Hasła są przechowywane jako hash. | Kod + baza. | `app/auth.py` (passlib, bcrypt); w bazie prefiks `$2b$` (S8). | prawdziwe | `[ ]` |
-| T8 | Ocena jest ograniczona do 1–10 po stronie serwera. | Scenariusz S3. | `schemas.py` `Field(ge=1, le=10)`; S3: 11 → 422, 0 → 422. | prawdziwe | `[ ]` |
-| T9 | Godzina wpisu jest wyświetlana w czasie lokalnym uczestnika poprawnie. | Odpowiedź API (S4) + test. | API zwraca czas UTC bez strefy; `mood_entry.dart:63` `DateTime.parse` traktuje go jako lokalny; test characterization „created_at bez strefy…”. | fałszywe (przesunięcie o 1–2 h w Polsce) | `[ ]` |
-| T10 | Użytkownik dostaje potwierdzenie, że wpis został zapisany. | Kod + widget test. | `add_mood_screen.dart:22-28` `pop` bez `await` i bez komunikatu; test characterization „[ZMIENIANE] Save Entry…” na `2227cee`. | fałszywe | `[ ]` |
-| T11 | Aplikacja jest przystosowana do dużych czcionek systemowych. | Przegląd kodu. | Brak kodu ograniczającego skalowanie; zachowanie przy dużej czcionce wymaga uruchomienia na urządzeniu. | niesprawdzalne bez urządzenia | 🟡 `[DO UZUPEŁNIENIA: sprawdź na emulatorze z czcionką 200%]` |
-| T12 | Aplikacja ma przycisk wylogowania. | Grep `logout` w `lib/screens`. | Metoda `logout()` istnieje (`auth_provider.dart:44`), ale żaden ekran jej nie wywołuje. | fałszywe | `[ ]` |
+| T1 | Aplikacja przypomina uczestnikowi o codziennym wpisie. | Przegląd zależności i kodu. | `mood_tracker/pubspec.yaml`: brak pakietu powiadomień; brak kodu powiadomień w `lib/`. | fałszywe | `[x]` |
+| T2 | Interfejs jest dostępny po polsku. | Grep tekstów, zależności. | Teksty po angielsku, np. `add_mood_screen.dart:34,43,85`; brak `flutter_localizations` w `pubspec.yaml`. | fałszywe | `[x]` |
+| T3 | API pozwala na tylko jeden wpis dziennie. | Scenariusz S2. | `evidence/api_scenarios.md` S2: dwa wpisy → 201, 201; `mood_router.py:38-52` bez sprawdzania daty. | fałszywe | `[x]` |
+| T4 | Wpis zrobiony bez dostępu do serwera zostanie później wysłany. | Przegląd kodu repozytorium. | `mood_repository.dart:31-36` zapis tylko lokalny; brak kodu ponownej wysyłki w `lib/`. | fałszywe | `[x]` |
+| T5 | Aplikacja automatycznie odnawia sesję po wygaśnięciu tokenu. | Grep wywołań `/auth/refresh`, scenariusz S5, characterization test. | Brak wywołań w `lib/` (poza zapisem tokenu); S5: 401 po wygaśnięciu; test „[ZMIENIANE] 401 …” na commicie `2227cee`. | fałszywe | `[x]` |
+| T6 | Badacz może pobrać dane wszystkich uczestników przez API. | Lista endpointów OpenAPI (S1). | Brak endpointów admin/eksport; zapytania filtrowane po użytkowniku `mood_router.py:69,102`. | fałszywe | `[x]` |
+| T7 | Hasła są przechowywane jako hash. | Kod + baza. | `app/auth.py` (passlib, bcrypt); w bazie prefiks `$2b$` (S8). | prawdziwe | `[x]` |
+| T8 | Ocena jest ograniczona do 1–10 po stronie serwera. | Scenariusz S3. | `schemas.py` `Field(ge=1, le=10)`; S3: 11 → 422, 0 → 422. | prawdziwe | `[x]` |
+| T9 | Godzina wpisu jest wyświetlana w czasie lokalnym uczestnika poprawnie. | Odpowiedź API (S4) + test. | API zwraca czas UTC bez strefy; `mood_entry.dart:63` `DateTime.parse` traktuje go jako lokalny; test characterization „created_at bez strefy…”. | fałszywe (przesunięcie o 1–2 h w Polsce) | `[x]` |
+| T10 | Użytkownik dostaje potwierdzenie, że wpis został zapisany. | Kod + widget test. | `add_mood_screen.dart:22-28` `pop` bez `await` i bez komunikatu; test characterization „[ZMIENIANE] Save Entry…” na `2227cee`. | fałszywe | `[x]` |
+| T11 | Aplikacja jest przystosowana do dużych czcionek systemowych. | Przegląd kodu. | Brak kodu ograniczającego skalowanie; zachowanie przy dużej czcionce wymaga uruchomienia na urządzeniu. | niesprawdzalne bez urządzenia | `[x]` niesprawdzalne, brak emulatora |
+| T12 | Aplikacja ma przycisk wylogowania. | Grep `logout` w `lib/screens`. | Metoda `logout()` istnieje (`auth_provider.dart:44`), ale żaden ekran jej nie wywołuje. | fałszywe | `[x]` |
 
 ## AGENTS.md
 Plik `AGENTS.md` w katalogu głównym (commit `99b98ab` na branchu `dossier`): komendy uruchomienia i testów, zasady (dane syntetyczne, brak sekretów, branch + review człowieka, dowody, nieodgadywanie odpowiedzi klienta, ujawnianie AI), skrót architektury i zakres analizy.
