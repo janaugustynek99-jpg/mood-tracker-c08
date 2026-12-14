@@ -11,7 +11,6 @@ Dokumentacja projektowa prowadzona krok po kroku według pakietu studenta.
 | Krok 4: handover, bezpieczeństwo, rynek | [04_handover_bezpieczenstwo_rynek.md](04_handover_bezpieczenstwo_rynek.md) | gotowe; handover test wykonuje prowadzący przy ocenie |
 | Krok 5: rekomendacja i business case | [05_rekomendacja_business_case.md](05_rekomendacja_business_case.md) | gotowe; rekomendacja warunkowa, ceny z 2026-12-13 |
 | Lista rzeczy do zrobienia przez autora | [../DO_SPRAWDZENIA_PRZEZ_JANA.md](../DO_SPRAWDZENIA_PRZEZ_JANA.md) | 🟡 |
-| Wiadomość do prowadzącego (oddanie + P1–P5) | [wiadomosc_do_prowadzacego.md](wiadomosc_do_prowadzacego.md) | do wysłania przez autora |
 | Dziennik pracy z agentem | [agent_log.csv](agent_log.csv) | uzupełniany na bieżąco |
 | Dowody (skrypty, wyniki) | [evidence/](evidence/) | |
 

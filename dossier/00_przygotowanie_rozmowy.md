@@ -45,7 +45,7 @@ Znaczenie dla badania: 21 dni × 1 wpis to wpisy robione zwykle wiele godzin po 
 Ograniczenie: pełny scenariusz na urządzeniu (logowanie → odczekanie → wpis → sprawdzenie w API) wymaga uruchomienia aplikacji na emulatorze. Scenariusz S7 (`evidence/api_scenarios.md`) nie został wykonany na urządzeniu do dnia oddania; obserwacja opiera się na kodzie, scenariuszu API S5 i testach charakteryzujących (characterization tests).
 
 ## 5. Rozmowa z klientem: stan na dzień oddania
-**Rozmowa się nie odbyła.** Projekt realizuję w trybie eksternistycznym i oddaję w formie pisemnej (zgoda prowadzącego, który odgrywa klientkę Barbarę). Pytania P1–P5 z sekcji 3 wysłałem prowadzącemu na piśmie razem z oddaniem projektu (`wiadomosc_do_prowadzacego.md`). Do dnia oddania nie mam odpowiedzi.
+**Rozmowa się nie odbyła.** Projekt realizuję w trybie eksternistycznym i oddaję w formie pisemnej (zgoda prowadzącego, który odgrywa klientkę Barbarę). Pytania P1–P5 z sekcji 3 wysłałem prowadzącemu na piśmie razem z oddaniem projektu (treść pytań: sekcja 3). Do dnia oddania nie mam odpowiedzi.
 
 Konsekwencje dla dossier:
 - **Nie wpisuję żadnych odpowiedzi klienta.** Założenia Z1–Z7 z sekcji 2 pozostają niepotwierdzone i w całym dossier są oznaczone jako **[założenie]**.
