@@ -24,7 +24,7 @@ Potem w `dossier/05_rekomendacja_business_case.md` wpisz sumę minut i koszt nar
 `02_…md` sekcja „Rekomendacja warunkowa” i `adr/ADR-001`. Jeśli jakaś reguła „jeśli X, to Y” Ci nie pasuje, popraw ją. Opcjonalnie sprawdź 1 cenę z `04` (link jest w tabeli).
 
 ## 4. Wysyłka (ok. 5 min)
-- Mail: `dossier/wiadomosc_do_prowadzacego.md`. Wpisz imię, nazwisko, numer albumu i wyślij z P1–P5.
+- Mail do prowadzącego z P1–P5 (tekst poza repo). Wpisz imię, nazwisko, numer albumu i wyślij.
 - Merge PR z aktualizacją do brancha `dossier`, potem PR 1 do `main` (po przeczytaniu). PR 2 dopiero po review prowadzącego.
 - Po odpowiedzi prowadzącego dodaj go jako współpracownika repo (Settings → Collaborators).
 
