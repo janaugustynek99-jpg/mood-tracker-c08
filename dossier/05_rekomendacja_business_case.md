@@ -46,8 +46,8 @@ Do TCO nie wliczono czasu pracy zespołu (~27 h w wariancie C [założenie]), bo
 |---|---|---|
 | Liczba zadań zleconych agentowi | 12 | [dziennik] |
 | Łączny czas pracy agenta | 255 min (4 h 15 min) | [dziennik] |
-| Łączny czas weryfikacji przez autora | 🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: suma kolumny czas_czlowieka_min]` | [dziennik] |
-| Koszt narzędzia AI | 🟡 `[DO UZUPEŁNIENIA PRZEZ JANA: np. część miesięcznej subskrypcji Claude przypadająca na projekt]` | [cennik] |
+| Łączny czas weryfikacji przez autora | 140 min (ok. 2,3 h) | [dziennik] |
+| Koszt narzędzia AI | ok. 5 USD (1/4 subskrypcji Claude Pro 20 USD/mies., projekt trwał ok. tydzień) | [cennik] |
 
 Obserwacja: agent wykonał większość pracy przygotowawczej (analiza kodu, testy, szkice), ale każde twierdzenie ma dowód możliwy do sprawdzenia bez agenta (`plik:linia`, test, skrypt w `evidence/`). Najcenniejsze okazało się uruchamianie scenariuszy (S5, characterization testy), a nie sama analiza kodu.
 
