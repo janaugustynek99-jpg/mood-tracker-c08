@@ -5,7 +5,7 @@ Workflow `.github/workflows/ci.yml`, dwa zadania:
 1. **Flutter (ubuntu):** `flutter pub get`, `flutter analyze`, sprawdzenie reguły R1, wszystkie testy (w tym golden). Przy błędzie golden zapisuje obrazy różnic jako artefakt.
 2. **API (ubuntu):** instalacja zależności, dane syntetyczne, uruchomienie API, `dossier/evidence/verify_api.sh` (w tym scenariusz wygaśnięcia tokenu).
 
-Dowód udanego uruchomienia: https://github.com/janaugustynek99-jpg/mood-tracker-c08/actions/runs/48054630647 (branch `dossier`, 2026-12-08, wszystkie zadania: success)
+Dowód udanego uruchomienia: https://github.com/janaugustynek99-jpg/mood-tracker-c08/actions/runs/49278646928 (branch `main`, 2026-12-14, po merge dossier; wszystkie zadania: success). Wcześniejszy run na branchu `dossier`: https://github.com/janaugustynek99-jpg/mood-tracker-c08/actions/runs/48054630647 (2026-12-08).
 
 ## Polityka bezpieczeństwa pracy z agentami AI
 1. **Uprawnienia.** Agent pracuje na osobnym branchu, z dostępem tylko do tego repozytorium (aplikacja GitHub zainstalowana na jedno repo). Agent nie ma uprawnień do merge'a do `main` ani do zmiany ustawień repozytorium; merge wykonuje człowiek po review człowieka.
@@ -20,7 +20,7 @@ Dowód udanego uruchomienia: https://github.com/janaugustynek99-jpg/mood-tracker
 Tryb eksternistyczny, oddanie pisemne: **test przekazania wykonuje prowadzący podczas oceny**, uruchamiając projekt wyłącznie na podstawie `README.md`.
 
 ### Instrukcja dla prowadzącego (cel: 10 minut)
-1. `git clone` repozytorium, branch `main` (po merge) albo `dossier`.
+1. `git clone` repozytorium, branch `main`.
 2. API: `cd mood-tracker-api && python3 scripts/bootstrap.py && venv/bin/uvicorn app.main:app --reload`, potem `http://127.0.0.1:8000/docs`.
 3. Logowanie w Swaggerze: `p01@study.example` / `demo1234`.
 4. Aplikacja: `cd mood_tracker && flutter pub get && flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000` (emulator Androida).
@@ -85,6 +85,7 @@ Ceny sprawdzone **2026-12-13** na stronach dostawców (źródła pod tabelami). 
 Uwagi do cen:
 - Hetzner podniósł ceny chmury od 15 czerwca 2026 (CX23: z 3,99 na 5,49 EUR bez IPv4). Wcześniejsza wersja dossier (2026-12-07) podawała starą cenę 3,49 EUR; poprawione.
 - W dniu sprawdzenia strona Hetzner oznaczała plany CX jako „currently unavailable”. Zamiennik w tej samej lokalizacji: CAX11 (ARM, 2 vCPU, 4 GB RAM) za 5,99 EUR bez IPv4, czyli ok. 6,50 EUR (~29 zł) z IPv4 [cennik + założenie dla ceny IPv4]. Zmienia to sumę miesięczną o ok. 2 zł.
+- Porównanie z drugim dostawcą: OVHcloud VPS-1 (2 vCore, 4 GB RAM, cotygodniowa kopia zapasowa w cenie) kosztuje 16,32 zł netto/mies. [cennik, ovhcloud.com/pl, 2026-12-13]. Jest tańszy od Hetznera o ok. 15 zł/mies. (z kopiami zapasowymi), więc przy wyborze OVHcloud suma miesięczna spada do ok. 22 zł (Android). Lokalizację centrum danych w UE trzeba wybrać przy zamówieniu [założenie: dostępna lokalizacja w UE]. Na decyzję o wariancie różnica nie wpływa.
 - Apple podaje cenę 99 USD „in local currency where available”, więc kwota w złotych przy zakupie może się nieco różnić.
 
-Źródła cen (sprawdzone 2026-12-13): [Hetzner: plany cost-optimized](https://www.hetzner.com/cloud/cost-optimized), [Hetzner: dostosowanie cen 2026](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), [Apple: Program Enrollment, sekcja Payment](https://developer.apple.com/support/enrollment/), [Google Play Console Help: rejestracja konta](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en), [kursy NBP z 2026-12-10 (comparic.pl)](https://comparic.pl/dolar-wznawia-wzrosty-euro-atakuje-445-zl-co-dzieje-sie-z-kursem-zlotego-10-12-2026-r/).
+Źródła cen (sprawdzone 2026-12-13): [Hetzner: plany cost-optimized](https://www.hetzner.com/cloud/cost-optimized), [Hetzner: dostosowanie cen 2026](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), [Apple: Program Enrollment, sekcja Payment](https://developer.apple.com/support/enrollment/), [OVHcloud: VPS, cennik PL](https://www.ovhcloud.com/pl/vps/cheap-vps/), [Google Play Console Help: rejestracja konta](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en), [kursy NBP z 2026-12-10 (comparic.pl)](https://comparic.pl/dolar-wznawia-wzrosty-euro-atakuje-445-zl-co-dzieje-sie-z-kursem-zlotego-10-12-2026-r/).
