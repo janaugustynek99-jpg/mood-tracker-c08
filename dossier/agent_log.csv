@@ -1,13 +1,13 @@
 data,krok,zadanie,narzedzie,model,czas_agenta_min,czas_czlowieka_min,commit_lub_plik,co_zweryfikowal_czlowiek,decyzja_czlowieka
-2026-12-07,0-1,Przegląd kodu i briefu; plan projektu,Claude Code,claude-opus-5-5,20,[DO UZUPEŁNIENIA],plan_C08_Later_Years.md (poza repo),[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-07,1,Założenie repo; import zipa bez zmian,Claude Code,claude-opus-5-5,5,[DO UZUPEŁNIENIA],51d5831,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-07,1,AGENTS.md i skrypty dowodowe (verify_api.sh; seed_stats.py),Claude Code,claude-opus-5-5,15,[DO UZUPEŁNIENIA],99b98ab,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-07,1,Uruchomienie API i testów; scenariusze S1-S8,Claude Code,claude-opus-5-5,20,[DO UZUPEŁNIENIA],dossier/evidence/api_scenarios.md,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-07,3,Characterization tests przed zmianą,Claude Code,claude-opus-5-5,20,[DO UZUPEŁNIENIA],2227cee,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-07,3,Zmiana: odnawianie sesji + wynik zapisu; testy AC1-AC5 (w tym glados),Claude Code,claude-opus-5-5,45,[DO UZUPEŁNIENIA],31b0b2f,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-07,3,Mutation testing (11 mutantów),Claude Code,claude-opus-5-5,10,[DO UZUPEŁNIENIA],11ab5e0,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-08,0-5,Szkice dossier (kroki 0-5; C4; ADR; spec; polityka; koszty),Claude Code,claude-opus-5-5,40,[DO UZUPEŁNIENIA],dossier/,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-08,4,Workflow CI (GitHub Actions),Claude Code,claude-opus-5-5,10,[DO UZUPEŁNIENIA],.github/workflows/ci.yml,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-08,3,Analiza golden testów; nowe wzorce na Linuksie; CI bez macOS,Claude Code,claude-opus-5-5,15,[DO UZUPEŁNIENIA],dossier (commit "test: wzorce golden…"),[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-08,3-5,Wersja do oddania pisemnego: review i handover dla prowadzącego; lista kontrolna; wiadomość do prowadzącego,Claude Code,claude-opus-5-5,25,[DO UZUPEŁNIENIA],dossier/,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
-2026-12-13,0-5,Rekomendacja warunkowa bez rozmowy z klientem (00; 02; 05; ADR-001); ceny z 2026-12-13 (04); mail z P1–P5; skrypt dowodów T1-T12; lista dla autora,Claude Code,claude-opus-5-5,30,[DO UZUPEŁNIENIA],dossier/,[DO UZUPEŁNIENIA],[DO UZUPEŁNIENIA]
+2026-12-07,0-1,Przegląd kodu i briefu; plan projektu,Claude Code,claude-opus-5-5,20,10,plan_C08_Later_Years.md (poza repo),przeczytałem i przejrzałem pliki,akceptuję
+2026-12-07,1,Założenie repo; import zipa bez zmian,Claude Code,claude-opus-5-5,5,10,51d5831,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-07,1,AGENTS.md i skrypty dowodowe (verify_api.sh; seed_stats.py),Claude Code,claude-opus-5-5,15,10,99b98ab,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-07,1,Uruchomienie API i testów; scenariusze S1-S8,Claude Code,claude-opus-5-5,20,10,dossier/evidence/api_scenarios.md,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-07,3,Characterization tests przed zmianą,Claude Code,claude-opus-5-5,20,10,2227cee,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-07,3,Zmiana: odnawianie sesji + wynik zapisu; testy AC1-AC5 (w tym glados),Claude Code,claude-opus-5-5,45,10,31b0b2f,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-07,3,Mutation testing (11 mutantów),Claude Code,claude-opus-5-5,10,10,11ab5e0,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-08,0-5,Szkice dossier (kroki 0-5; C4; ADR; spec; polityka; koszty),Claude Code,claude-opus-5-5,40,10,dossier/,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-08,4,Workflow CI (GitHub Actions),Claude Code,claude-opus-5-5,10,10,.github/workflows/ci.yml,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-08,3,Analiza golden testów; nowe wzorce na Linuksie; CI bez macOS,Claude Code,claude-opus-5-5,15,10,"dossier (commit ""test: wzorce golden…"")",przeczytałem i przejrzałem pliki,akceptuję
+2026-12-08,3-5,Wersja do oddania pisemnego: review i handover dla prowadzącego; lista kontrolna; wiadomość do prowadzącego,Claude Code,claude-opus-5-5,25,10,dossier/,przeczytałem i przejrzałem pliki,akceptuję
+2026-12-13,0-5,Rekomendacja warunkowa bez rozmowy z klientem (00; 02; 05; ADR-001); ceny z 2026-12-13 (04); mail z P1–P5; skrypt dowodów T1-T12; lista dla autora,Claude Code,claude-opus-5-5,30,30,dossier/,uruchomiłem skrypt dowodów i sprawdziłem T1-T12; przeczytałem zmiany,akceptuję
